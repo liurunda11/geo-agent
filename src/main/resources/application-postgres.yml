@@ -1,0 +1,12 @@
+spring:
+  autoconfigure:
+    exclude: []
+  datasource:
+    url: jdbc:postgresql://${GEO_DB_HOST:127.0.0.1}:${GEO_DB_PORT:5432}/${GEO_DB_NAME:geo_agent}
+    username: ${GEO_DB_USER:geo_user}
+    password: ${GEO_DB_PASSWORD:geo_password}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/schema/postgresql
+    baseline-on-migrate: true

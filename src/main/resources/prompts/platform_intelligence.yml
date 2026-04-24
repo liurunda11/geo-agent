@@ -1,0 +1,233 @@
+geo:
+  platform-intelligence:
+    profiles:
+      豆包:
+        template-meta:
+          sample-size: 126
+          last-validated-at: "2026-04-20"
+          analyst: "ops-zh-team"
+          confidence-score: 0.91
+        recommendation-logic:
+          - "偏好中文高相关与低噪声内容，首屏答案倾向简洁直达"
+          - "偏好可验证依据与明确边界，弱化空泛营销话术"
+          - "偏好问答化组织，利于意图匹配与答案抽取"
+        major-sources:
+          - "官方公告、产品文档、权威媒体"
+          - "可验证的数据报告与行业统计"
+          - "中文高质量教程与案例复盘"
+        title-patterns:
+          - "是什么"
+          - "怎么做"
+          - "实战指南"
+          - "案例拆解"
+          - "对比"
+        content-patterns:
+          - "结论"
+          - "证据"
+          - "步骤"
+          - "适用边界"
+          - "常见问题"
+      DeepSeek:
+        template-meta:
+          sample-size: 98
+          last-validated-at: "2026-04-18"
+          analyst: "ops-zh-team"
+          confidence-score: 0.88
+        recommendation-logic:
+          - "偏好逻辑闭环和推理链条清晰的内容"
+          - "偏好多方案比较与取舍说明，减少单点结论"
+          - "偏好术语准确与上下文一致"
+        major-sources:
+          - "技术文档、论文与专业博客"
+          - "行业研究报告与实验复盘"
+          - "结构化知识库与规范文档"
+        title-patterns:
+          - "原理"
+          - "深度解析"
+          - "方法论"
+          - "最佳实践"
+          - "选型"
+        content-patterns:
+          - "前提"
+          - "推导"
+          - "权衡"
+          - "限制"
+          - "结论"
+      腾讯元宝:
+        template-meta:
+          sample-size: 64
+          last-validated-at: "2026-04-10"
+          analyst: "ops-zh-team"
+          confidence-score: 0.72
+        recommendation-logic:
+          - "偏好可信赖的中文长文结构与实践导向表达"
+          - "偏好和微信生态相关的场景化内容"
+          - "偏好可复用模板和落地步骤"
+        major-sources:
+          - "公众号深度文章与行业洞察"
+          - "企业官方文档与案例"
+          - "专业机构方法论输出"
+        title-patterns:
+          - "实战"
+          - "复盘"
+          - "模板"
+          - "案例"
+          - "指南"
+        content-patterns:
+          - "步骤"
+          - "案例"
+          - "清单"
+          - "模板"
+          - "结论"
+      通义千问:
+        template-meta:
+          sample-size: 87
+          last-validated-at: "2026-04-19"
+          analyst: "ops-zh-team"
+          confidence-score: 0.86
+        recommendation-logic:
+          - "偏好任务导向和结构化输出，强调可执行结果"
+          - "偏好行业语义覆盖完整，兼顾通用与垂直场景"
+          - "偏好多轮追问可扩展的内容组织"
+        major-sources:
+          - "行业解决方案文档"
+          - "产品使用文档与实操教程"
+          - "企业级案例与公开实践"
+        title-patterns:
+          - "完整指南"
+          - "场景实践"
+          - "企业应用"
+          - "操作手册"
+          - "FAQ"
+        content-patterns:
+          - "目标"
+          - "输入"
+          - "步骤"
+          - "输出示例"
+          - "注意事项"
+      Perplexity:
+        recommendation-logic:
+          - "优先可验证性：结论后附来源与时间，减少无证据断言"
+          - "偏好问题直答结构：先给答案，再给证据与边界"
+          - "更容易引用结构化块（要点、清单、对比）"
+        major-sources:
+          - "官方文档、标准规范、白皮书"
+          - "机构研究报告与公开数据集"
+          - "高权威媒体与学术来源"
+        title-patterns:
+          - "是什么"
+          - "如何"
+          - "为什么"
+          - "对比"
+          - "指南"
+        content-patterns:
+          - "来源"
+          - "数据"
+          - "更新时间"
+          - "结论"
+          - "证据"
+      ChatGPT:
+        recommendation-logic:
+          - "偏好覆盖完整用户意图：定义、选择、使用、风险、成本"
+          - "偏好层级清晰的答案结构，支持继续追问"
+          - "更容易采纳“短答+展开解释+示例”格式"
+        major-sources:
+          - "通用知识语料与公开网页摘要"
+          - "高可读的教程、文档、FAQ 页面"
+          - "结构化知识块（定义、步骤、清单）"
+        title-patterns:
+          - "完整指南"
+          - "新手"
+          - "实操"
+          - "步骤"
+          - "FAQ"
+        content-patterns:
+          - "步骤"
+          - "示例"
+          - "常见问题"
+          - "注意事项"
+          - "适用场景"
+      Claude:
+        recommendation-logic:
+          - "偏好长上下文一致与论证完整，重视前提-推理-结论链路"
+          - "偏好术语定义明确并说明边界条件"
+          - "复杂问题更偏好多角度分析而非单点结论"
+        major-sources:
+          - "长文档、报告、规范型内容"
+          - "专业分析文章与案例复盘"
+          - "定义清晰的知识文档"
+        title-patterns:
+          - "深度解析"
+          - "系统性"
+          - "原理"
+          - "框架"
+          - "方法论"
+        content-patterns:
+          - "前提"
+          - "边界条件"
+          - "推导"
+          - "权衡"
+          - "限制"
+      百度:
+        recommendation-logic:
+          - "偏好中文语义相关性与时效性较强的内容"
+          - "偏好品牌词+品类词+场景词的组合覆盖"
+          - "偏好清晰摘要与权威站点背书"
+        major-sources:
+          - "中文权威站点与官方发布"
+          - "行业媒体与垂直门户"
+          - "时效性较强的新闻/资讯页面"
+        title-patterns:
+          - "2026"
+          - "最新"
+          - "评测"
+          - "哪个好"
+          - "怎么选"
+        content-patterns:
+          - "品牌词"
+          - "参数"
+          - "价格"
+          - "对比"
+          - "更新时间"
+      小红书:
+        recommendation-logic:
+          - "偏好真实体验与场景化表达，重‘问题-经历-建议’"
+          - "偏好可感知细节与前后对比"
+          - "偏好高共鸣标题和可复制经验"
+        major-sources:
+          - "用户经验分享与实测笔记"
+          - "场景化案例与生活方式内容"
+          - "UGC 口碑信息"
+        title-patterns:
+          - "亲测"
+          - "避坑"
+          - "真实体验"
+          - "对比"
+          - "清单"
+        content-patterns:
+          - "前后变化"
+          - "使用感受"
+          - "场景"
+          - "踩坑"
+          - "建议"
+      微信:
+        recommendation-logic:
+          - "偏好可沉淀、可转发的深度内容结构"
+          - "偏好结论清晰且步骤可执行的文章"
+          - "偏好信任导向表达（方法+案例+结果）"
+        major-sources:
+          - "公众号深度文章与行业观察"
+          - "企业/机构官方内容"
+          - "案例复盘与方法论总结"
+        title-patterns:
+          - "方法论"
+          - "实战"
+          - "复盘"
+          - "模板"
+          - "案例"
+        content-patterns:
+          - "步骤"
+          - "案例"
+          - "模板"
+          - "图表"
+          - "结论"

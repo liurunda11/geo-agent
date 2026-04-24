@@ -1,0 +1,12 @@
+spring:
+  autoconfigure:
+    exclude: []
+  datasource:
+    url: jdbc:mysql://${GEO_DB_HOST:127.0.0.1}:${GEO_DB_PORT:3306}/${GEO_DB_NAME:geo_agent}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${GEO_DB_USER:geo_user}
+    password: ${GEO_DB_PASSWORD:geo_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/schema/mysql
+    baseline-on-migrate: true

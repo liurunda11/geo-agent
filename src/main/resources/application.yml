@@ -1,0 +1,83 @@
+server:
+  port: 8080
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.JdbcTemplateAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+  config:
+    import: "optional:classpath:prompts/platform_intelligence.yml"
+  application:
+    name: geo-agent
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+      connect-timeout: 3s
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+geo:
+  api-protection:
+    header-name: X-API-Key
+    expected-key: ${GEO_API_KEY:}
+    rate-limit-per-minute: 0
+    use-redis-rate-limit: false
+    rate-limit-redis-key-prefix: "geo:rl:"
+    rate-limit-window-seconds: 90
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+resilience4j:
+  retry:
+    instances:
+      geoRedis:
+        maxAttempts: 3
+        waitDuration: 100ms
+  circuitbreaker:
+    instances:
+      geoRedis:
+        registerHealthIndicator: true
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 30s
+        failureRateThreshold: 50
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+langchain4j:
+  doubao:
+    api-key: ${DOUBAO_API_KEY:}
+    endpoint: https://ark.cn-beijing.volces.com/api/v3
+    model-name: doubao-seed-2-0-code-preview-260215
